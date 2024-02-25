@@ -1,1 +1,3 @@
-This software is designed to run on a Raspberry Pi, communicationg with devices across an I2C bus.
+This software is designed to run on a Raspberry Pi, communicating with devices across an I2C bus.
+
+Clearly some work to do on the wiki...
