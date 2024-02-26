@@ -26,7 +26,7 @@ Start the program by typing `python servo.py`. You can add a further argument to
 To make it easier to explain here, the code is split into sections, with long lines of hashes between each section.
 
 
-### Section 1: Constants
+#### Section 1: Constants
 
 The first section is some configuration constants.
 
@@ -39,28 +39,30 @@ The `TIME_FACTOR` allows you to speed up or slow down all points at the same tim
 The GUI will show a set number of servos at one time. This is controlled with NUMBER_OF_ROWS; see what works with your screen. You can move back and forth through the list; set INCREMENT to the number to move by. Buttons and LEDs use the same numbers.
 
 
-### Imports
+#### Section 2: Imports
 
 Importing various Python libraries.
 
 
-### Classes
+#### Section 4-7: Classes
 
-The next sections create classes; class names may seem odd, I had to avoid clashes with existing names in both CircuitPython and tkinter. There are classes that represent servos, LEDs (called Telltale) and buttons. There is some commonality between LEDs and buttons, and that is in a super-class called IOPin.
+The next sections create classes. There are classes that represent servos, LEDs and buttons. There is some commonality between LEDs and buttons, and that is in a super-class called IOPin.
 
-Points can be "on" or "off". The "off" position is assumed to be the normal position, which could be left or right.
+Points can be "on" or "off". The "off" position is assumed to be the normal position, which could be left or right, high or low angle.
 
 A servo can be operated by multiple buttons and can be linked to multiple LEDs. Conversely buttons and LEDs can be linked to multiple servo. To track all that, and whether they relate to the on or off position, each button and LED has a on_servo array and an off_servo array, and servos have on_button, off_button, on_leds and off_leds.
 
-Each class has a static "create" method, which is used to load data from file. It then has a contructor, "__init__" and other class methods.
+Each class has a static "create" method, which is used to load data from file. It may then have further static methods (identifiabled by no "self" in the arguments.
+
+It then has a constructor, "__init__", followed by other class methods.
 
 
-### Initialising
+#### Section 8: Initialising
 
-After classes are defined, the next section initalises some globals - most lists of things.
+After classes are defined, the next section initalises some globals - most lists of things, plus the I2C bus.
 
 
-### Saving and Loading
+#### Section 9: Saving and Loading
 
 The next section is about saving to and loading from file. There is a "save" function that is used elsewhere, then the code to load.
 
@@ -71,58 +73,27 @@ The file is read line-by-line, and each line interpreted based on the first lett
 Note that board addresses are in hex, other numbers are not! It does some checks on loading, but aimed at spotting bad connections, etc.
 It does not check for repeated addresses or stuff like that.
 
-Here is a simple example. The first four lines set up I2C boards; two for servos on )x40 and 0x41, an I/O board on 0x24 and an LCD on 0x20.
-
-The next five lines set up a servo; it is on the first board, and the first pin (both count from zero!). It has a speed of 1000, and moves from 0 to 170 degrees. It is called "station west".
-
-It is turned on by the button on I/O board 0, pin 1, and off by the button on I/O board 0, pin 2. When on, the LED on I/O board 0, pin 12 will be lit, and when off the LED on I/O board 0, pin 13 will be lit (when moving neither will be lit).
-
-```
-S0x40
-S0x41
-IO0x24
-LCD0x20
-
-s 0.0, 1000, 0, 170, station west
-b on 0.1
-b off 0.2
-l on 0.12
-l off 0.13
-
-s 0.1, 3000, 30, 120, servo 2
-b on 0.3
-b off 0.4
-l on 0.14
-l off 0.15
-
-s 0.3, 1000, 0, 90, number 3
-b on 0.3
-b off 0.4
-
-s 0.1, 1000, 0, 170, 
-b on 0.5
-b off 0.6
-
-s 0.2, 4000, 170, 0, five
-
-s 0.3, 4000, 0, 30, six
-```
-
-### Section: Command line
-
-The next section handles command line input.
+After loading, it reports what it found.
 
 
-### Section: Main loop
+#### Section 10: Command line
+
+The next section handles command line input. It simply tries to match the input to a regular expression, and if there is a match, updates the `request` object.
+
+
+#### Section 11: Main loop
 
 Then there is the main loop. This is the heart of the code, the bit that actually reads input, moves servos and lights LEDs. The loop will run dozens of times a second. First it checks how much time has elapsed since the last loop. Then it checks button states. Next it handles requests from the command line and GUI, before finally sorting the servos.
 
 
-### Section: Threading
+### Section 12: Threading
 
-The next section handles threads. Threads are how computers multi-task. One thread waits for user input onthe command line, one for user input from the GUI, and one does the work.
+The next section handles threads. Threads are how computers multi-task. One thread waits for user input on the command line; one for user input from the GUI; and one does the work.
 
 
-### Section: Gui
+### Section 13: Gui Classes
+
+There are four classes associated with the GUI.
+
 
 Finally, the last section handles the user interface.
