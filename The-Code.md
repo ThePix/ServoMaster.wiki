@@ -91,9 +91,20 @@ Then there is the main loop. This is the heart of the code, the bit that actuall
 The next section handles threads. Threads are how computers multi-task. One thread waits for user input on the command line; one for user input from the GUI; and one does the work.
 
 
-### Section 13: Gui Classes
+### Section 13: GUI Classes
 
-There are four classes associated with the GUI.
+There are five classes associated with the GUI.
 
+The GUI is a little complicated because we have different things access it. Usually a GUI just has to respond to the user, and update itself after that. In this case we need it to change in response to the servos and buttons. That is an issue because when we close the GUI window, they may be things still trying to access widgets in it, which can lead to exceptions getting throw or the system hanging. To avoid that we need to explicitly destroy the widgets when the window is destroyed - I think otherwise they only get destroyed if nothing has a link to them.
 
-Finally, the last section handles the user interface.
+The other problem is that there are buttons on the GUI and buttons on the layout control panel, and much confusion between them!
+
+The purpose of ButtonsWindow, then, is as a replacement window that will destroy the widgets the buttons are linked to.
+
+The three XxxGridRow classes define instances of a row of widgets that relates to a servo, etc. The static methods facilitate the whole window.
+
+The ServoWindow class is a subclass of the tkinter master window.
+
+#### Section 14: Create the GUI
+
+Finally, the last section kick-starts the GUI.
