@@ -25,15 +25,14 @@ Note that the logic is the reverse of what you would expect. A switch closed is 
 Addresses start at 0x20, so the first coincides with the LCD.
 
 
-
 ### Multiplexer TCA9548A
 
-This can be used to expand the number of servo controllers if required. I am hoping to avoid them, and so far the software cannot handle them.
+This can be used to expand the number of servo controllers if required. I am hoping to avoid them, and so far the software cannot handle them. It is the number of I/Os that will be the issue here.
 
 
 ### UPS
 
-The battery back-up also communicates across the I2C bus. Again, yet to be done.
+The battery back-up also communicates across the I2C bus, and I think is on address 0x42, so you need to avoid this address for the servo boards. This is coded but as yet untested.
 
 
 
