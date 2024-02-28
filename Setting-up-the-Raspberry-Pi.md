@@ -1,12 +1,12 @@
-Hardware Set-up
+### Hardware Set-up
 
 The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, requires a micro-HDMI connection to a monitor; I have purchased an adapter to a VGA connection, so an older monitor can be used.
 
 It requires an SD Card, which acts the hard-drive. The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software to install Raspberry Pi Imager on your computer.
 
-In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. It will asking if you want to customise setting, just say No, then it will say it will delete everything on the SD card, say Yes. It will take a few minutes. You may get warnings about the drive being empty or needing formatting; just ignore them. At the end it will say the card can be removed. Do so, and put in the RPi.
+In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. It will asking if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes. You may get warnings about the drive being empty or needing formatting; just ignore them. At the end it will say the card can be removed. Do so, and put in the RPi.
 
-It also has a battery backup (UPS hat), which is connected via the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On initial boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
+It also has a battery backup (UPS hat), which is connected via the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
 
 The operating system is a version of Linux; it looks a bit like Windows but is not the same.
 
@@ -68,6 +68,8 @@ pip install adafruit-circuitpython-pcf8575
 NOTE: Instructions often use pip3 rather than pip - this is just an older version. Ignore them and use "pip".
 
 There is an introduction to CircuitPython is [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
+
+You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/4/4a/UPS_HAT_B.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py and servo.txt.
 
 
 
