@@ -9,11 +9,12 @@ S0x40
 S0x41
 IO0x24
 LCD0x20
+USP0x42
 ```
 
-These four lines set up I2C boards; two for servos on 0x40 and 0x41, an I/O board on 0x24 and an LCD on 0x20. Note that it uses hexadecimal, as this is the convention for board addresses.
+These five lines set up I2C boards: two for servos on 0x40 and 0x41; an I/O board on 0x24; an LCD on 0x20; and a UPS hat on 0x42. Note that it uses hexadecimal, as this is the convention for board addresses (the "0x" indicates hexadecimal, but it will assume it is hexadecimal even if you omit the "0x").
 
-The second section sets up servo, with associated buttons and LEDs. This example sets up a single servo with an "on" button, an "off" button and two corresponding LEDs.
+The second section sets up servos, with associated buttons and LEDs. This example sets up a single servo with an "on" button, an "off" button and two corresponding LEDs.
 
 ```
 s 0.0, 1000, 0, 170, station up bay
@@ -23,6 +24,12 @@ l on 0.12
 l off 0.13
 ```
 
-The address of each device is in the form `<board>.<pin>`. The board is as per the order entered in the first section. The servo is on board `0`, so this is the first servo board listed. The buttons and LEDs are all on board `0` so they are connected to the first I/O board listed. The pins are as written on the board.
+The address of each device is in the form `<board>.<pin>`. The board is as per the order entered in the first section, and starts from zero for each type, so the fist servo board is 0, and the first I/O board is also zero. In this example, the servo is on board `0`, so this is the first servo board listed, and the buttons and LEDs are all on board `0` so they are connected to the first I/O board listed. The pins are as written on the board.
 
 The servo is set to have a speed of 1000, and to move from 0° to 170°, and is called "station up bay".
+
+Pins on the I/O board can be set to be inputs or outputs, but this is done in the software. Just make sure you do not try to set a pin to be both.
+
+You can have any number of buttons and LEDs assigned to a servo, allowing you to have multiple control panels. It will warn you if there are no buttons or no LEDs, or if the number of "off" buttons/LEDs does not match the number of "on" ones.
+
+You can also assign the same button/LED to multiple servos.
