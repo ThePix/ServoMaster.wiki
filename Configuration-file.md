@@ -23,7 +23,7 @@ These five lines set up I2C boards: two for servos on 0x40 and 0x41; an I/O boar
 The second section sets up servos, with associated buttons and LEDs. This example sets up a single servo with an "on" button, an "off" button and two corresponding LEDs.
 
 ```
-s 0.0, 1000, 0, 170, station up bay
+s 0.0, 1000, 0, 90, 170, station up bay
 b on 0.1
 b off 0.2
 l on 0.12
@@ -32,7 +32,7 @@ l off 0.13
 
 The address of each device is in the form `<board>.<pin>`. The board is as per the order entered in the first section, and starts from zero for each type, so the fist servo board is 0, and the first I/O board is also zero. In this example, the servo is on board `0`, so this is the first servo board listed, and the buttons and LEDs are all on board `0` so they are connected to the first I/O board listed. The pins are as written on the board.
 
-The servo is set to have a speed of 1000, and to move from 0° to 170°, and is called "station up bay".
+The servo is set to have a speed of 1000, and to move from 0° to 170°, centred at 90°, and is called "station up bay".
 
 Pins on the I/O board can be set to be inputs or outputs, but this is done in the software. Just make sure you do not try to set a pin to be both.
 
