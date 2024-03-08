@@ -1,12 +1,16 @@
 ### Hardware Set-up
 
-The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, requires a micro-HDMI connection to a monitor; I have purchased an adapter to a VGA connection, so an older monitor can be used.
+The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, requires a micro-HDMI connection to a monitor.
 
-It requires an SD Card, which acts the hard-drive. The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software to install Raspberry Pi Imager on your computer.
+It requires a micro SD Card, which acts the hard-drive (it should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software to install Raspberry Pi Imager on your computer, and allow it to start.
 
-In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. It will asking if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes. You may get warnings about the drive being empty or needing formatting; just ignore them. At the end it will say the card can be removed. Do so, and put in the RPi.
+In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. Should look like this, though the Storage will vary depending on your SD card.
 
-It also has a battery backup (UPS hat), which is connected via the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
+![image](https://github.com/ThePix/ServoMaster/assets/9852110/79917924-c47b-469a-a22b-5ff6b640b47f)
+
+It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes. You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
+
+You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
 
 The operating system is a version of Linux; it looks a bit like Windows but is not the same.
 
@@ -20,13 +24,13 @@ You program the RPi using Python. It comes with two editors with little to pick 
 
 ###Virtual Environment
 
-All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of. These are often called packages. You will need some to communicate with devices from the RPi. Before we get to that, we need to discuss virtual environments.
+All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Before we get to that, we need to discuss virtual environments.
 
-Different projects require different packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution.
+Different projects require different sets of packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution.
 
 Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another for your other project. And Python will not let you download packages unless you are in a virtual environment. Sometimes...
 
-Further confusing arises from the fact that this is a very recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
+Further confusing arises from the fact that this is a recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
 
 If you try to install a package when not in a virtual environment, you will get this message:
 
@@ -52,9 +56,9 @@ You also need to keep all your files inside the pdmrs folder.
 
 ### Packages
 
-Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered.
+Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered. Note that instructions often use "pip3" rather than "pip" - this is just an older version. Ignore them and use "pip".
 
-You will often see the command preceded by "sudo".  This "stands for super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
+You will often see the command preceded by "sudo".  This stands for "super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
 
 I am using a set of packages known collectively as CircuitPython. CircuitPython is designed for microprocessors, rather than RPi, and so we use Adafruit Blinka to emulate a microprocessor. Hopefully this is transparent to the coder - I only mention it to give context to the names.
 
@@ -65,9 +69,7 @@ pip install adafruit-circuitpython-charlcd
 pip install adafruit-circuitpython-pcf8575
 ```
 
-NOTE: Instructions often use pip3 rather than pip - this is just an older version. Ignore them and use "pip".
-
-There is an introduction to CircuitPython is [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
+There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
 You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/4/4a/UPS_HAT_B.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py and servo.txt.
 
