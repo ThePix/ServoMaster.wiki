@@ -26,7 +26,7 @@ Start the program by typing `python servo.py`. You can add a further argument to
 To make it easier to explain here, the code is split into sections, with long lines of hashes between each section.
 
 
-#### Section 1: Constants
+#### Section 1: Configuration Constants
 
 The first section is some configuration constants.
 
@@ -39,30 +39,32 @@ The `TIME_FACTOR` allows you to speed up or slow down all points at the same tim
 The GUI will show a set number of servos at one time. This is controlled with NUMBER_OF_ROWS; see what works with your screen. You can move back and forth through the list; set INCREMENT to the number to move by. Buttons and LEDs use the same numbers.
 
 
-#### Section 2: Imports
+#### Section 2: Python Imports
 
 Importing various Python libraries.
 
 
-#### Section 4-7: Classes
+#### Sections 3-8: Classes
 
-The next sections create classes. There are classes that represent servos, LEDs and buttons. There is some commonality between LEDs and buttons, and that is in a super-class called IOPin.
+The next sections create classes. There are classes that represent servos, LEDs and buttons. There is some commonality between LEDs and buttons, and that is in a super-class called IOPin. There is also some similarity between servos and flashers (mostly about saving and load with regards to comments), and that is in a super-class called Device.
 
-Points can be "on" or "off". The "off" position is assumed to be the normal position, which could be left or right, high or low angle.
+Points can be "on" or "off". The "off" position is assumed to be the normal position, which could be left or right, high or low angle. They can also be in a centre position, which is bad hen running trains, but useful when setting up.
 
 A servo can be operated by multiple buttons and can be linked to multiple LEDs. Conversely buttons and LEDs can be linked to multiple servo. To track all that, and whether they relate to the on or off position, each button and LED has a on_servo array and an off_servo array, and servos have on_button, off_button, on_leds and off_leds.
 
-Each class has a static "create" method, which is used to load data from file. It may then have further static methods (identifiabled by no "self" in the arguments.
+Each class has a static "create" method, which is used to load data from file. It may then have further static methods (identifiable by no "self" in the arguments).
 
 It then has a constructor, "__init__", followed by other class methods.
 
+Methods that start with an underscore are only used internally.
 
-#### Section 8: Initialising
+
+#### Section 9: Initialising
 
 After classes are defined, the next section initalises some globals - most lists of things, plus the I2C bus.
 
 
-#### Section 9: Saving and Loading
+#### Section 10: Saving and Loading
 
 The next section is about saving to and loading from file. There is a "save" function that is used elsewhere, then the code to load.
 
@@ -76,22 +78,19 @@ It does not check for repeated addresses or stuff like that.
 After loading, it reports what it found.
 
 
-#### Section 10: Command line
+#### Section 11: Command line
 
 The next section handles command line input. It simply tries to match the input to a regular expression, and if there is a match, updates the `request` object.
 
 
-#### Section 11: Main loop
+#### Section 12: Main loop
 
 Then there is the main loop. This is the heart of the code, the bit that actually reads input, moves servos and lights LEDs. The loop will run dozens of times a second. First it checks how much time has elapsed since the last loop. Then it checks button states. Next it handles requests from the command line and GUI, before finally sorting the servos.
 
-
-### Section 12: Threading
-
-The next section handles threads. Threads are how computers multi-task. One thread waits for user input on the command line; one for user input from the GUI; and one does the work.
+After the loop is defined, it is set running on its own thread.
 
 
-### Section 13: GUI Classes
+### Section 13: GUI
 
 There are five classes associated with the GUI.
 
@@ -105,6 +104,5 @@ The three XxxGridRow classes define instances of a row of widgets that relates t
 
 The ServoWindow class is a subclass of the tkinter master window.
 
-#### Section 14: Create the GUI
 
-Finally, the last section kick-starts the GUI.
+Finally, the last bit kick-starts the GUI (or the input loop if headless).
