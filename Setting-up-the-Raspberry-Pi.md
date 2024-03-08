@@ -8,7 +8,7 @@ In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the 
 
 ![image](https://github.com/ThePix/ServoMaster/assets/9852110/79917924-c47b-469a-a22b-5ff6b640b47f)
 
-It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes. You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
+It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes (took 12 minutes when I did it). You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
 
 You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
 
