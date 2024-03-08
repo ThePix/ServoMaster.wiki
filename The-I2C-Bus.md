@@ -32,8 +32,14 @@ This can be used to expand the number of servo controllers if required. I am hop
 
 ### UPS
 
-The battery back-up also communicates across the I2C bus, and I think is on address 0x42, so you need to avoid this address for the servo boards. This is coded but as yet untested.
+The UPS is to allow the Raspberry Pi to shut down gracefully when someone pulls the plug on the layout, which I anticipate happening two to four times a week! The software does not write to the SD card during normal operations (only when you do _File - Save_), so it is probably safe, but having a UPS to ensure it gets done right is better!
 
+The battery back-up also communicates across the I2C bus, and is on address 0x42, so you need to avoid this address for the servo boards. This is coded but as yet untested. 
 
+Note that this is for a [Waveshare USP Hat](https://www.waveshare.com/wiki/UPS_HAT). If you are using something else, you will need to downloaded the driver for it, then edit the code. Around line 43, instead of `import INA219` you need to import your new driver. Around line 800, in the "load_device" function, you will need to modify this line - hopefully just a case of replacing "INA219" with the name of the class in the driver.
 
+```
+ups_boards.append(INA219(addr=address))
+```
 
+You may also need to modify the section "HANDLE UPS" (around line 990) to use the right method names.
