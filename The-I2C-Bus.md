@@ -1,4 +1,15 @@
+I2C is a protocol developed for communication between components inside a computer, and dates back to the 1982. It standards for inter-intergrated circuit, and is usually pronounced eye-squared-cee. It essentially uses just two wires, one for signal data (SDA) and one for signal clock (SCL), though a ground and power are also present in our system (and the servo boards require further ground and power to power the servos).
+
+It is a master and slave system; one device is the "master" and in control. All other devices are "slaves", each with its own address, and responding to requests from the master. Addresses are limited to the range 0 to 127.
+
 Components on the bus...
+
+### Raspberry Pi
+
+This is the master unit.
+
+Pins are numbered from top left as you hold it with the USB connectors at the bottom. Pin 1 is power, Pin 3 SDA, Pin 5 SCL and pin 6 GND.
+
 
 ### PCA 9685 Servo controller (0x40+)
 
