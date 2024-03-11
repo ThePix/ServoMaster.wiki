@@ -8,7 +8,10 @@ Components on the bus...
 
 This is the master unit.
 
-Pins are numbered from top left as you hold it with the USB connectors at the bottom. Pin 1 is power, Pin 3 SDA, Pin 5 SCL and pin 6 GND.
+Pins are numbered from top left as you hold it with the USB connectors at the bottom. Pin 1 is power (the red wire in the image below), Pin 3 SDA (white), Pin 5 SCL (yellow) and pin 6 GND (black).
+
+![IMG20240311101856](https://github.com/ThePix/ServoMaster/assets/9852110/d1731f77-f63b-4057-9f16-9e6589ed2e28)
+
 
 
 ### PCA 9685 Servo controller (0x40+)
