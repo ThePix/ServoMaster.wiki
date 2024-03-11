@@ -18,6 +18,8 @@ Pins are numbered from top left as you hold it with the USB connectors at the bo
 
 Each one of these controls up to 16 servos. The addresses start at 0x40.
 
+They require an additional 5 v supply to power the servos.
+
 
 ### LCD Display
 
