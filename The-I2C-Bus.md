@@ -1,6 +1,6 @@
 I2C is a protocol developed for communication between components inside a computer, and dates back to the 1982. It standards for inter-intergrated circuit, and is usually pronounced eye-squared-cee. It essentially uses just two wires, one for signal data (SDA) and one for signal clock (SCL), though a ground and power are also present in our system. I found that servo boards respond to say they are connected without a ground, but will not actually do anything, so for a working system you do need all four wires.
 
-The servo boards require further ground and power (at 5 V rather than 3.3 V I think)  to power the servos.
+The servo boards require further ground and power (at 5 V rather than 3.3 V I think)  to power the servos. The ground can be the same as the ground for the signal, but must be connected at both ends.
 
 It is a master and slave system; one device is the "master" and in control. All other devices are "slaves", each with its own address, and responding to requests from the master. Addresses are limited to the range 0 to 127.
 
