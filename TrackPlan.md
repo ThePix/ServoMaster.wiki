@@ -61,3 +61,19 @@ Use "-t" to denote text, together with the position, followed by the text. The t
 ## Notes
 
 At this stage this is a bit experimental and rough around the edges. A way to centre it and to change the window size would be useful!
+
+There are some settings you can adjust in servo.py. Settings are done via constants in Python code. There are all set at the top of the file.  The settings for the image above are:
+
+```
+SHOW_GRID = False
+WIDTH = 800
+HEIGHT = 200
+X_SCALE = 50
+Y_SCALE = 10
+X_OFFSET = 0
+Y_OFFSET = 0
+X_MIRROR = False
+Y_MIRROR = False
+```
+
+Setting SHOW_GRID to True will display dots to show a grid, which may be helpful when creating the track plan. WIDTH and HEIGHT are obvious. X_SCALE and Y_SCALE determine the number of pixels in each direction for one unit of the grid. Note that it looks best if X_SCALE is a good fives time Y_SCALE. Use X_OFFSET and Y_OFFSET to position the trackplan within the window. You can also mirror the plan left to right and top to bottom, and setting both to true is like rotating it 180°.
