@@ -65,6 +65,7 @@ At this stage this is a bit experimental and rough around the edges. A way to ce
 There are some settings you can adjust in servo.py. Settings are done via constants in Python code. There are all set at the top of the file.  The settings for the image above are:
 
 ```
+SHOW_TRACKPLAN = True
 SHOW_GRID = False
 WIDTH = 800
 HEIGHT = 200
