@@ -1,0 +1,58 @@
+The software will try to load up a data file when it starts (in addition to a configuration file). This must be called "servo.txt" and be in the same folder as the program.
+
+The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`.
+
+It can be split into two parts.
+
+### I2C boards
+
+The first part defining the I2C boards. An example:
+
+```
+S0x40
+S0x41
+IO0x24
+LCD0x20
+USP0x42
+```
+
+These five lines set up I2C boards: two for servos on 0x40 and 0x41; an I/O board on 0x24; an LCD on 0x20; and a UPS hat on 0x42. Note that it uses hexadecimal, as this is the convention for board addresses (the "0x" indicates hexadecimal, but it will assume it is hexadecimal even if you omit the "0x").
+
+### Servos
+
+The second section sets up servos, with associated buttons and LEDs. This example sets up a single servo with an "on" button, an "off" button and two corresponding LEDs.
+
+```
+s 0.0, 1000, 0, 90, 170, station up bay
+b on 0.1
+b off 0.2
+l on 0.12
+l off 0.13
+```
+
+The address of each device is in the form `<board>.<pin>`. The board is as per the order entered in the first section, and starts from zero for each type, so the fist servo board is 0, and the first I/O board is also zero. In this example, the servo is on board `0`, so this is the first servo board listed, and the buttons and LEDs are all on board `0` so they are connected to the first I/O board listed. The pins are as written on the board.
+
+The servo is set to have a speed of 1000, and to move from 0° to 170°, centred at 90°, and is called "station up bay".
+
+Pins on the I/O board can be set to be inputs or outputs, but this is done in the software. Just make sure you do not try to set a pin to be both.
+
+You can have any number of buttons and LEDs assigned to a servo, allowing you to have multiple control panels. It will warn you if there are no buttons or no LEDs, or if the number of "off" buttons/LEDs does not match the number of "on" ones.
+
+You can also assign the same button/LED to multiple servos.
+
+
+### Flashing LEDs
+
+You can also set LEDs to flash in a pattern. Times are in tenths of a second!
+
+```
+f 0.11, 20, 10, 30
+r 0.10, 20, 10, 30
+p 0.09, 20, .....*.*.*
+```
+
+The first line gives simple flashing for the LED on board 0, pin 11. It will wait 2 seconds, then go on for 1 second, off 3 seconds, on 1 second and so on. Although this is pretty basic, it is all you would need to set a sequence for traffic lights, for example.
+
+The second line gives a random flashing LED. It is set up the same but the time the LED is off and on will vary between each cycle.
+
+The third line gives a flashing pattern After a wait of 2 seconds, the sequence starts, with the sequence defined by dots and stars. Each dot reprtesents 0.1 seconds with the LED off, whilst a start indicates 0.1 second with it on. The above sequence will have the LED flash three times and repeat.
