@@ -1,4 +1,4 @@
-The software will try to load up a data file when it starts (in addition to a configuration file). This must be called "servo.txt" and be in the same folder as the program.
+The software will try to load up a data file when it starts (in addition to a [configuration file](https://github.com/ThePix/ServoMaster/wiki/Configuration-file), which allows you to set options). This must be called "servo.txt" and be in the same folder as the program.
 
 The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`.
 
@@ -55,4 +55,4 @@ The first line gives simple flashing for the LED on board 0, pin 11. It will wai
 
 The second line gives a random flashing LED. It is set up the same but the time the LED is off and on will vary between each cycle.
 
-The third line gives a flashing pattern After a wait of 2 seconds, the sequence starts, with the sequence defined by dots and stars. Each dot reprtesents 0.1 seconds with the LED off, whilst a start indicates 0.1 second with it on. The above sequence will have the LED flash three times and repeat.
+The third line gives a flashing pattern After a wait of 2 seconds, the sequence starts, with the sequence defined by dots and stars. Each dot represents 0.1 seconds with the LED off, whilst a start indicates 0.1 second with it on. The above sequence will have the LED flash three times and repeat.
