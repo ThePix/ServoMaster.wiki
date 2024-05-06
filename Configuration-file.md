@@ -18,6 +18,7 @@ ANGLE_ADJUST = 5                # Up/down buttons change the angle this much
 SHUTDOWN_AT = 30                # Turn off RPi when battery drops below this
 SLEEP = 0.001                   # Sleep for this many seconds at the end of each loop
 START_CENTRED = False           # Servos go to the off position at turn on unless this is true
+TITLE = 'My Example Layout'     # Appears on the main window
 
 # The rest are all for track plan
 SHOW_TRACKPLAN = True
