@@ -1,5 +1,11 @@
 The software will try to load up a data file when it starts (in addition to a [configuration file](https://github.com/ThePix/ServoMaster/wiki/Configuration-file), which allows you to set options). This must be called "servo.txt" and be in the same folder as the program.
 
+If the file cannot be found you will see this message:
+
+```
+ERROR: Failed to open the configuration file, servo.txt.
+```
+
 The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`.
 
 It can be split into two parts.
