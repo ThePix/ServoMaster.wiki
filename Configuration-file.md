@@ -1,10 +1,14 @@
-The software will try to load up a configuration file when it starts (in addition to a [data file](https://github.com/ThePix/ServoMaster/wiki/Data-file), which holds data about the connected devices). This must be called "config.py" and be in the same folder as the program.
+The software will try to load up a configuration file when it starts (in addition to a [data file](https://github.com/ThePix/ServoMaster/wiki/Data-file), which holds data about the connected devices). This must be called "config.py" and be in the same folder as the program. If it cannot find the file, you will see an error:
+
+```
+ModuleNotFoundError: No module named 'config'
+```
 
 The file is Python code, but only very simple code. More specifically, each line is a setting, consisting of the name, an equals sign and the value.
 
 It can also contain comments; comments are lines in code that are ignored and in Python this is indicated by a `#`. Anything after the `#` until the end of the line will be ignored.
 
-Here is an example of the full file. Note that every value must be set.
+Here is an example of the full file. Note that every value must be set. See the actual file in the code section for the most up-to-date version.
 
 ```python
 ON_LINE = False                 # Set to False to test without connecting to I2C
