@@ -51,14 +51,16 @@ You can also assign the same button/LED to multiple servos.
 
 You can also set LEDs to flash in a pattern. Times are in tenths of a second!
 
+Use an 'f' to indicate a flasher. The next character indicates the type; simple, random or pattern. Then there is the address as usual.
+
 ```
-f 0.11, 20, 10, 30
-r 0.10, 20, 10, 30
-p 0.09, 20, .....*.*.*
+fs 1.13, 20, 10, 30
+fr 1.14, 20, 10, 30
+fp 1.15, 20, *.*.*.....
 ```
 
-The first line gives simple flashing for the LED on board 0, pin 11. It will wait 2 seconds, then go on for 1 second, off 3 seconds, on 1 second and so on. Although this is pretty basic, it is all you would need to set a sequence for traffic lights, for example.
+The first line gives simple flashing for the LED on board 1, pin 13. It will wait 2 seconds, then go on for 1 second, off 3 seconds, on 1 second and so on. Although this is pretty basic, it is all you would need to set a sequence for traffic lights, for example.
 
 The second line gives a random flashing LED. It is set up the same but the time the LED is off and on will vary between each cycle.
 
-The third line gives a flashing pattern After a wait of 2 seconds, the sequence starts, with the sequence defined by dots and stars. Each dot represents 0.1 seconds with the LED off, whilst a start indicates 0.1 second with it on. The above sequence will have the LED flash three times and repeat.
+The third line gives a flashing pattern After a wait of 2 seconds, the sequence starts, with the sequence defined by dots and stars. Each dot represents 0.1 seconds with the LED off, whilst a start indicates 0.1 second with it on. The above sequence will have the LED flash three times then wait.
