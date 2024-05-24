@@ -19,7 +19,7 @@ S0x40
 S0x41
 IO0x24
 LCD0x20
-USP0x42
+UPS0x42
 ```
 
 These five lines set up I2C boards: two for servos on 0x40 and 0x41; an I/O board on 0x24; an LCD on 0x20; and a UPS hat on 0x42. Note that it uses hexadecimal, as this is the convention for board addresses (the "0x" indicates hexadecimal, but it will assume it is hexadecimal even if you omit the "0x").
