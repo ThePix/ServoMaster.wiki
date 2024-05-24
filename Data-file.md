@@ -8,7 +8,8 @@ ERROR: Failed to open the configuration file, servo.txt.
 
 The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`. If it cannot understand a line, the program will give a message saying why and will terminate.
 
-It can be split into three parts.
+It can be split into three parts (four if you have a [Trackplan](https://github.com/ThePix/ServoMaster/wiki/TrackPlan))
+
 
 ### I2C boards
 
@@ -49,9 +50,9 @@ You can also assign the same button/LED to multiple servos.
 
 ### Flashing LEDs
 
-You can also set LEDs to flash in a pattern. Times are in tenths of a second!
+_This section is optional!_
 
-Use an 'f' to indicate a flasher. The next character indicates the type; simple, random or pattern. Then there is the address as usual.
+You can also set LEDs to flash in a pattern. Use an 'f' to indicate a flasher. The next character indicates the type; simple, random or pattern. Then there is the address as usual. Times are in tenths of a second. 
 
 ```
 fs 1.13, 20, 10, 30
