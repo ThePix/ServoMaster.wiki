@@ -6,9 +6,9 @@ If the file cannot be found you will see this message:
 ERROR: Failed to open the configuration file, servo.txt.
 ```
 
-The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`.
+The file describes the hardware. Each line defines a device (an I2C board, servo, LED, etc.), and the first few characters determine what that is. Lines containing only white space are ignored, as are lines that start with a `#`. If it cannot understand a line, the program will give a message saying why and will terminate.
 
-It can be split into two parts.
+It can be split into three parts.
 
 ### I2C boards
 
