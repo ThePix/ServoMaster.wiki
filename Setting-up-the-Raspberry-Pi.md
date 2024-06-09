@@ -72,7 +72,7 @@ pip install adafruit-circuitpython-pcf8575
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
-You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/4/4a/UPS_HAT_B.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
+You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
 
 
 
