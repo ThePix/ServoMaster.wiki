@@ -55,7 +55,9 @@ You also need to keep all your files inside the pdmrs folder.
 
 ### Packages
 
-Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered. Note that instructions often use "pip3" rather than "pip" - this is just an older version. Ignore them and use "pip".
+Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered.
+
+Sometimes "pip" is called "pip3". You will have to see which isright for you. I set up two identical devices about six months apart; the first uses "pip" the second "pip3". Who knows why?
 
 You will often see the command preceded by "sudo".  This stands for "super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
 
