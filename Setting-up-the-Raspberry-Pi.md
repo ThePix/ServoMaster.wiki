@@ -2,7 +2,7 @@
 
 The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, requires a micro-HDMI connection to a monitor.
 
-It requires a micro SD Card, which acts the hard-drive (it should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software to install Raspberry Pi Imager on your computer, and allow it to start.
+It requires a micro SD Card, which acts the hard-drive (the card should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software on your computer to install Raspberry Pi Imager, and allow it to start.
 
 In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. Should look like this, though the Storage will vary depending on your SD card.
 
@@ -10,27 +10,26 @@ In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the 
 
 It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes (took 12 minutes when I did it). You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
 
-You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute.
+You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
+
+Part of the installation is connecting to a wi-fi; you will need to  do this to get the ServoMaster software.
+
+It may ask to check for, and install, updates. It is probably a good idea to do that, though it will take some time (say about ten minutes), and will require restarting afterwards.
 
 The operating system is a version of Linux; it looks a bit like Windows but is not the same.
 
-The system uses I2C to communicate with servos, etc. and you will have to turn this on in the preferences on the Raspberry Pi.
+The system uses I2C to communicate with servos, etc. and you will have to turn this on in the preferences on the Raspberry Pi. Click on the raspberry icon, top left, and select _Preferences - Raspberry Pi Configuration_, then  go to the "Interfaces" tab, and turn on I2C.
 
-
-### Software Set-up
-
-You program the RPi using Python. It comes with two editors with little to pick between them - I went with Geany.
+Most of the stuff you will be doing will involve typing commands at the command line interface (CLI). To get to that, click the fourth icon along the top; a black box with >_ inside it.
 
 
 ###Virtual Environment
 
-All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Before we get to that, we need to discuss virtual environments.
+A bit of background... All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
 
-Different projects require different sets of packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution.
+Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another environment for your other project. And Python will not let you download packages unless you are in a virtual environment. except when it does...
 
-Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another for your other project. And Python will not let you download packages unless you are in a virtual environment. Sometimes...
-
-Further confusing arises from the fact that this is a recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
+Further confusion arises from the fact that this is a recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
 
 If you try to install a package when not in a virtual environment, you will get this message:
 
@@ -71,7 +70,7 @@ pip install adafruit-circuitpython-pcf8575
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
-You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/4/4a/UPS_HAT_B.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py and servo.txt.
+You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/4/4a/UPS_HAT_B.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
 
 
 
