@@ -85,13 +85,14 @@ Sometimes "pip" is called "pip3". You will have to see which is right for you. I
 
 You will often see the command preceded by "sudo".  This stands for "super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
 
-I am using a set of packages known collectively as CircuitPython. CircuitPython is designed for microprocessors, rather than RPi, and so we use Adafruit Blinka to emulate a microprocessor. Hopefully this is transparent to the coder - I only mention it to give context to the names.
+I am using a set of packages known collectively as CircuitPython. CircuitPython is designed for microprocessors, rather than RPi, and so we use Adafruit Blinka to emulate a microprocessor. Pillow, by the way, is used for graphics. Hopefully this is transparent to the coder - I only mention it to give context to the names.
 
 ```
 pip install adafruit-circuitpython-pca9685
 pip install adafruit-circuitpython-servokit
 pip install adafruit-circuitpython-charlcd
 pip install adafruit-circuitpython-pcf8575
+pip install Pillow
 ```
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
