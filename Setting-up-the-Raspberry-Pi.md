@@ -23,7 +23,24 @@ The system uses I2C to communicate with servos, etc. and you will have to turn t
 Most of the stuff you will be doing will involve typing commands at the command line interface (CLI). To get to that, click the fourth icon along the top; a black box with >_ inside it.
 
 
-###Virtual Environment
+### Remote connection
+
+[Raspberry Pi connect](https://www.raspberrypi.com/documentation/services/connect.html) is optional, but a good idea. It allows you to connect to the RPi remotely, so you can configure it from a computer.
+
+At the command line, type:
+
+    sudo apt install rpi-connect
+
+After the software installs, turn it on:
+
+    rpi-connect on
+
+You then need to sign-in to a connect account by clicking the icon top right (a circle with two squares on it). You may need to set up an account, but it is free. You will have to give your RPi a name too. You should only need to do all that once; it should remember the settings even after restarting.
+
+Now on your computer, open a browser and go to your [Raspberry account[(https://id.raspberrypi.com/sign-in), and your RPi should be there. Click on "Connect via", and select "Screen sharing".
+
+
+### Virtual Environment
 
 A bit of background... All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
 
