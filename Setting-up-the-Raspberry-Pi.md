@@ -69,10 +69,17 @@ source pdmrs/bin/activate
 
 You also need to keep all your files inside the pdmrs folder.
 
+### ServoMaster
+
+You need to download the files from this repository into the new pdmrs folder.
+
+Go to the code page (link towards the top of this page, left side). Click the green "Code" button, and select "Download ZIP". Go to the downloads folder, right click and do "Extract here", then go into the ServoMaster-main folder, and drag all the files into the pdms folder.
+
+
 
 ### Packages
 
-Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered.
+Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the preferred.
 
 Sometimes "pip" is called "pip3". You will have to see which is right for you. I set up two identical devices about six months apart; the first uses "pip" the second "pip3". Who knows why?
 
@@ -89,4 +96,4 @@ pip install adafruit-circuitpython-pcf8575
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
-You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked; if you go to the downloads folders, right click and do "Extract here", then go into the UPS_HAT folder, and drag INA219.py into the pdms folder. You need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
+You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked; as before go to the downloads folder, right click and do "Extract here", then go into the UPS_HAT folder, and drag INA219.py into the pdms folder. You need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
