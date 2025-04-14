@@ -1,8 +1,8 @@
 ### Hardware Set-up
 
-The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, requires a micro-HDMI connection to a monitor.
+The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, uses a micro-HDMI connection to a monitor.
 
-It requires a micro SD Card, which acts the hard-drive (the card should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software on your computer to install Raspberry Pi Imager, and allow it to start.
+It requires a micro SD Card, which acts as the hard-drive (the card should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software on your computer to install Raspberry Pi Imager, and allow it to start.
 
 In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the Operating System, Raspberry Pi OS (64 bit); and Storage, your SD card. Should look like this, though the Storage will vary depending on your SD card.
 
@@ -10,7 +10,7 @@ In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the 
 
 It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes (took 12 minutes when I did it). You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
 
-You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
+You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis for a model railway I assume. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
 
 Part of the installation is connecting to a wi-fi; you will need to  do this to get the ServoMaster software.
 
@@ -25,7 +25,7 @@ Most of the stuff you will be doing will involve typing commands at the command 
 
 ### Remote connection
 
-[Raspberry Pi connect](https://www.raspberrypi.com/documentation/services/connect.html) is optional, but a good idea. It allows you to connect to the RPi remotely, so you can configure it from a computer.
+[Raspberry Pi connect](https://www.raspberrypi.com/documentation/services/connect.html) is optional, but a good idea. It allows you to connect to the RPi remotely, so you can configure it from a computer (without needing to connect mouse, keyboard and monitor to the RPi).
 
 At the command line, type:
 
@@ -35,16 +35,16 @@ After the software installs, turn it on:
 
     rpi-connect on
 
-You then need to sign-in to a connect account by clicking the icon top right (a circle with two squares on it). You may need to set up an account, but it is free. You will have to give your RPi a name too. You should only need to do all that once; it should remember the settings even after restarting.
+You then need to sign-in to a connect account by clicking the icon top right (a circle with two squares on it). You may need to set up a new account, but it is free. You will have to give your RPi a name too. You should only need to do all that once; it should remember the settings even after restarting.
 
-Now on your computer, open a browser and go to your [Raspberry account[(https://id.raspberrypi.com/sign-in), and your RPi should be there. Click on "Connect via", and select "Screen sharing".
+Now on your computer, open a browser and go to your [Raspberry account](https://id.raspberrypi.com/sign-in), and your RPi should be there. Click on "Connect via", and select "Screen sharing".
 
 
 ### Virtual Environment
 
-A bit of background... All modern code uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
+A bit of background... All modern software uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages in turn use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
 
-Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another environment for your other project. And Python will not let you download packages unless you are in a virtual environment. except when it does...
+Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another environment for your other project. And Python will not let you download packages unless you are in a virtual environment. Except when it does...
 
 Further confusion arises from the fact that this is a recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
 
@@ -74,7 +74,7 @@ You also need to keep all your files inside the pdmrs folder.
 
 Once you have a virtual environment created and activated, you can install the packages you need. There are two commands for downloading Python packages,, "pip" and "apt-get"; "pip" seems to be the prefered.
 
-Sometimes "pip" is called "pip3". You will have to see which isright for you. I set up two identical devices about six months apart; the first uses "pip" the second "pip3". Who knows why?
+Sometimes "pip" is called "pip3". You will have to see which is right for you. I set up two identical devices about six months apart; the first uses "pip" the second "pip3". Who knows why?
 
 You will often see the command preceded by "sudo".  This stands for "super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
 
@@ -90,14 +90,3 @@ pip install adafruit-circuitpython-pcf8575
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
 You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked. I did this on my PC and copied the file across. However you do it, you need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
-
-
-
-
-
-
-
-
-
-
-
