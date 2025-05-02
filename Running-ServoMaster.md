@@ -32,3 +32,37 @@ If you have more servos that will fit on the screen, you can scroll through them
 
 You can also display similar windows for buttons and for LEDs.
 
+
+### Automatic Startup
+
+Generally you want the program to start when the RPi is turned on.
+
+Open a new command prompt and type "crontab -e". CRON is software for running scheduled tasks, and we are editing (or creating) a new table for it. The file should open in a very basic editor; it is currently just a lot of comments. Scroll to the bottom, and add this line (replace "user" with your username):
+
+```
+@reboot /home/user/start.sh
+```
+
+Do [CTRL]-X to exit, and confirm you do want to save.
+
+Now we need to create the shell program, start.sh. Fire up your programming editor (I use Geany), and put in these lines:
+
+```
+source pdmrs/bin/activate
+cd pdmrs
+python servo.py
+```
+
+Save it as "start.sh" in your home directory, "home/user". Back at the command prompt, we need to change the permissions to allow it to be executed.
+
+```
+sudo chmod +x /home/user/start.sh
+```
+
+At this point yu might want to check it works, so try:
+
+```
+/home/user/start.sh
+```
+
+If all is well the program started.
