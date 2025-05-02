@@ -1,8 +1,9 @@
 See [here](https://github.com/ThePix/ServoMaster/wiki/Setting-up-the-Raspberry-Pi) for how to set up your RPi.
 
-Assuming your virtual environment was called "pdmrs", you first need to change to that directory.
+Assuming your virtual environment was called "pdmrs", you first need to go into that virtual environment - if you have not already - and then change to that directory.
 
 ```
+source pdmrs/bin/activate
 cd pdmrs
 ```
 
