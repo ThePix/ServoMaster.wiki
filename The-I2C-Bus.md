@@ -23,12 +23,12 @@ Each one of these controls up to 16 servos. The addresses start at 0x40.
 They require an additional 5 v supply to power the servos.
 
 
-### LCD Display
+### LCD Display (0x20)
 
 To display basic diagnostics. This was more useful when I was planning to use the Arduino. It has an address of 0x20
 
 
-### PCF8575 I/O Expander
+### PCF8575 I/O Expander (0x20+)
 
 For switches and lights on the control panel.
 
@@ -48,7 +48,7 @@ Addresses start at 0x20, so the first coincides with the LCD.
 This can be used to expand the number of servo controllers if required. I am hoping to avoid them, and so far the software cannot handle them. It is the number of I/Os that will be the issue here.
 
 
-### UPS
+### UPS (0x42)
 
 The UPS is to allow the Raspberry Pi to shut down gracefully when someone pulls the plug on the layout, which I anticipate happening two to four times a week! The software does not write to the SD card during normal operations (only when you do _File - Save_), so it is probably safe, but having a UPS to ensure it gets done right is better!
 
