@@ -61,3 +61,7 @@ ups_boards.append(INA219(addr=address))
 ```
 
 You may also need to modify the section "HANDLE UPS" (around line 990) to use the right method names.
+
+### ACD ADS1115 (0x48+)
+
+This is an analogue to digital convert that I might use with a light dependent resistor. For now it is just here for completeness.
