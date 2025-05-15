@@ -25,7 +25,7 @@ They require an additional 5 v supply to power the servos.
 
 ### LCD Display (0x20)
 
-To display basic diagnostics. This was more useful when I was planning to use the Arduino. It has an address of 0x20
+To display basic diagnostics. This was more useful when I was planning to use the Arduino. It has an address of 0x20. Check the I2C_LCD_driver.py file for this - make sure the bus number is correct, probably needs to be edited to 1.
 
 
 ### PCF8575 I/O Expander (0x20+)
