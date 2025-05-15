@@ -62,6 +62,9 @@ ups_boards.append(INA219(addr=address))
 
 You may also need to modify the section "HANDLE UPS" (around line 990) to use the right method names.
 
+On the other hand, you might want to not bother with a UPS. The worst that will happen is the SD card is corrupted eventually, but I wouyld guess that would take some time. If you have a couple of back-ups available at all times, it will be less hassle, and not that expensive.
+
+
 ### ACD ADS1115 (0x48+)
 
 This is an analogue to digital convert that I might use with a light dependent resistor. For now it is just here for completeness.
