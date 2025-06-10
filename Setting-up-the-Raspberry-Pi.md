@@ -10,7 +10,9 @@ In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the 
 
 It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes (took 12 minutes when I did it). You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
 
-You need an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis for a model railway I assume. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up. On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
+You may want an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis for a model railway I assume. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up.
+
+On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
 
 Part of the installation is connecting to a wi-fi; you will need to  do this to get the ServoMaster software.
 
@@ -85,7 +87,7 @@ Sometimes "pip" is called "pip3". You will have to see which is right for you. I
 
 You will often see the command preceded by "sudo".  This stands for "super user do" and allows you to run a command as the administrator. That should not be necessary when using pip in a virtual environment.
 
-I am using a set of packages known collectively as CircuitPython. CircuitPython is designed for microprocessors, rather than RPi, and so we use Adafruit Blinka to emulate a microprocessor. Pillow, by the way, is used for graphics. Hopefully this is transparent to the coder - I only mention it to give context to the names.
+I am using a set of packages known collectively as CircuitPython. CircuitPython is designed for microprocessors, rather than RPi, and so we use Adafruit Blinka to emulate a microprocessor. Pillow, by the way, is used for graphics. Hopefully this is transparent to the user - I only mention it to give context to the names.
 
 ```
 pip install adafruit-circuitpython-pca9685
@@ -97,6 +99,6 @@ pip install Pillow
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
-You also need to get the library for the UPS hat. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked; as before go to the downloads folder, right click and do "Extract here", then go into the UPS_HAT folder, and drag INA219.py into the pdms folder. You need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
+You also need to get the library for the UPS hat, if yoiu are using it. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked; as before go to the downloads folder, right click and do "Extract here", then go into the UPS_HAT folder, and drag INA219.py into the pdms folder. You need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
 
 To run the program, go [here](https://github.com/ThePix/ServoMaster/wiki/Running-ServoMaster).
