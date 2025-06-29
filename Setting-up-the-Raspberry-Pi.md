@@ -64,7 +64,7 @@ To install Python packages system-wide, try apt install python3-xyz, where xyz i
 So we need a virtual environment, in this example called "pdmrs". You can create one like this:
 
 ```
-python -m venv pdmrs
+python -m venv pdmrs --system-site-packages
 ```
 
 It then needs to be turned on (and you need to do this each time you open a command prompt):
