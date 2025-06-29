@@ -20,7 +20,11 @@ It may ask to check for, and install, updates. It is probably a good idea to do 
 
 The operating system is a version of Linux; it looks a bit like Windows but is not the same.
 
-The system uses I2C to communicate with servos, etc. and you will have to turn this on in the preferences on the Raspberry Pi. Click on the raspberry icon, top left, and select _Preferences - Raspberry Pi Configuration_, then  go to the "Interfaces" tab, and turn on I2C.
+### Turn on I2C
+
+The system uses I2C to communicate with servos, etc. and you will have to turn this on in the preferences on the Raspberry Pi. Click on the raspberry icon, top left, and select _Preferences - Raspberry Pi Configuration_, then  go to the "Interfaces" tab, and turn on I2C. It will probably want to restart after you turn it on.
+
+### The command line.
 
 Most of the stuff you will be doing will involve typing commands at the command line interface (CLI). To get to that, click the fourth icon along the top; a black box with >_ inside it.
 
@@ -96,6 +100,8 @@ pip install adafruit-circuitpython-charlcd
 pip install adafruit-circuitpython-pcf8575
 pip install Pillow
 ```
+
+Note that you can do `pip list` to check what is installed. There will be several besides the above.
 
 There is an introduction to CircuitPython [here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-i2c). The first program is worth running as it reports I2C devices on the bus, confirming there is a connection, and the basics are working.
 
