@@ -108,3 +108,11 @@ There is an introduction to CircuitPython [here](https://learn.adafruit.com/circ
 You also need to get the library for the UPS hat, if yoiu are using it. This is not available with PIP (as far as I know), instead you need to download the compressed file from [here](https://files.waveshare.com/upload/d/d9/UPS_HAT.7z). It will then need to be unpacked; as before go to the downloads folder, right click and do "Extract here", then go into the UPS_HAT folder, and drag INA219.py into the pdms folder. You need to end up with the file INA219.py in the same directory as servo.py, config.py and servo.txt.
 
 To run the program, go [here](https://github.com/ThePix/ServoMaster/wiki/Running-ServoMaster).
+
+---
+
+If you get an error saying `cannot import name 'imagetk' from 'pil' try this:
+
+```
+sudo apt-get install python3-pil.imagetk
+```
