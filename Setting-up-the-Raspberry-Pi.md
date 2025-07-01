@@ -98,6 +98,7 @@ pip install adafruit-circuitpython-pca9685
 pip install adafruit-circuitpython-servokit
 pip install adafruit-circuitpython-charlcd
 pip install adafruit-circuitpython-pcf8575
+pip install adafruit-circuitpython-ina219
 pip install Pillow
 ```
 
