@@ -37,9 +37,11 @@ You can also display similar windows for buttons and for LEDs.
 
 Generally you want the program to start when the RPi is turned on.
 
+_Replace "user" with your user name (the name of the folder) in these instructions._
+
 There are any number of ways of ding this on RPi, and most will not work. If you have a recent download of the OS (from 2025), you should be running labwc and Wayland. To check, at a command prompt, do "lxtask" to bring up ther task manager, and see if lablx is listed. If it is, you are good to go. If not, you are on your own - or download a more recent version of the OS (updating/upgrading does not seem to be enough).
 
-Create a new file called "autostart" (no extension) in `home/user/.config/labwc`, and in it add a single line:
+Create a new file called "autostart" (no extension) in `home/user/.config/labwc` (you need to turn on showing hidden files to find the folder), and in it add a single line:
 
 . /home/user/servo_start.sh
 
@@ -48,7 +50,7 @@ This will have a shell script run on start up, so now we need to create the shel
 ```
 #!/bin/bash
 echo "Starting up" >> /home/user/servo_log.txt
-date >> /home/f2andy/servo_log.txt
+date >> /home/user/servo_log.txt
 . pdmrs/bin/activate >> /home/user/servo_log.txt
 cd pdmrs # >> /home/user/servo_log.txt
 python servo.py >> /home/user/servo_log.txt
@@ -62,13 +64,13 @@ In case you are wondering, the first line tells the RPi what sort of file this i
 Save it as "start.sh" in your home directory, "home/user". Back at the command prompt, we need to change the permissions to allow it to be executed.
 
 ```
-sudo chmod +x /home/user/servo_start.sh
+sudo chmod +x servo_start.sh
 ```
 
 At this point you might want to check it works, so try:
 
 ```
-/home/user/servo_start.sh
+./servo_start.sh
 ```
 
 If all is well the program started. Now try rebootinmg, and see if it starts.
