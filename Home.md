@@ -1,6 +1,6 @@
 This software is designed to run on a Raspberry Pi, communicating with devices across an I2C bus.
 
-It is designed to be run without a screen in normal operation, but with a screen connected when setting up and trouble-shooting. This screen shot is actually when it was off-line (and on Windows) but shows how it looks.
+It is designed to be run without a screen in normal operation, but with a screen connected when setting up and trouble-shooting. This screen shot is actually when it was off-line (and on Windows) but shows how it looks. [A later revision gives you a track diagram, which looks rather better!]
 
 ![servo_screen](https://github.com/ThePix/ServoMaster/assets/9852110/685a75b1-2c8d-4d17-8e18-fb407a926fe4)
 
