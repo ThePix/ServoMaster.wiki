@@ -1,6 +1,6 @@
 ### Hardware Set-up
 
-The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B, uses a micro-HDMI connection to a monitor.
+The Raspberry Pi (RPi) is a basic computer, and as such has most of the features of a computer. It can be connected to a monitor, mouse and keyboard, and it stores data on the equivalent of a hard-drive. The model I am using, Raspberry Pi 4B with 2 GB RAM, uses a micro-HDMI connection to a monitor.
 
 It requires a micro SD Card, which acts as the hard-drive (the card should come with an adapter so it can be used as a normal SD card, which you will need to connect to your computer). The SD Card must have the operating system installed on it before the RPi can be used. You can download an installer [here](https://www.raspberrypi.com/software/). Once downloaded, run the software on your computer to install Raspberry Pi Imager, and allow it to start.
 
