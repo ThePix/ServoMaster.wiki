@@ -2,7 +2,7 @@ TrackPlan gives you a way to see the state of points and to change it visually. 
 
 It does require some setting up in the servo.txt file, so this page is main concerned with that.
 
-Here is the trackplan we are heading to. Points have green lines to indicate the route set, and pale grey the other way. A user can left click a point to set it to straight or right click to set it to branch.
+Here is the trackplan we are heading to. Points have green lines to indicate the route set, and pale grey the other way. A user can click a point to change it.
 
 ![trackplan](https://github.com/ThePix/ServoMaster/assets/9852110/d9eea20d-148d-40fd-ad63-d2daaf54c528)
 
