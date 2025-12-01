@@ -10,8 +10,6 @@ In the imager, select the Raspberry Pi Device, Raspberry Pi 4 in this case; the 
 
 It will ask if you want to customise settings, just say "No", then it will say it will delete everything on the SD card, say "Yes". It will take a few minutes (took 12 minutes when I did it). You may get warnings about the drive being empty or needing formatting; just ignore them (or click cancel). At the end it will say the card can be removed. Do so, and put in the RPi.
 
-You may want an uninterruptible power supply (UPS) for the Raspberry Pi. This will ensure it gets shut down properly if someone just pulls the power - which will happen on a regular basis for a model railway I assume. I use the [Waveshare USP hat](https://www.waveshare.com/wiki/UPS_HAT) and the software is written for that. This fits under the Raspberry Pi and communicates over the I2C bus. The manual for it is [here](https://www.waveshare.com/wiki/UPS_HAT_(B)). The UPS hat has an on-off switch. Once the batteries are in place, it can be turned on, and the RPi will fire up.
-
 On first-time boot up, there is some installation to be done, but thereafter booting up takes less than a minute. 
 
 Part of the installation is connecting to a wi-fi; you will need to  do this to get the ServoMaster software.
@@ -48,11 +46,13 @@ Now on your computer, open a browser and go to your [Raspberry account](https://
 
 ### Virtual Environment
 
-A bit of background... All modern software uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages in turn use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
+A bit of background... 
+
+All modern software uses libraries - code that has been written by someone else to do the basics that you can build on top of (also called packages or modules). You will need some to communicate with devices from the RPi. Different projects require different sets of packages, and there are potential conflicts between them, especially when packages in turn use other packages that mismatch the version. That is not an issue here as we have just one project, but we do need to take account of the solution Python imposes on us.
 
 Recent versions of Python have "virtual environments" built in with the idea that you set up one environment for one project with its set of packages and another environment for your other project. And Python will not let you download packages unless you are in a virtual environment. Except when it does...
 
-Further confusion arises from the fact that this is a recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
+Further confusion arises from the fact that this is a relatively recent change, so much of the documentation does not mention dealing with virtual environments because it predates the change.
 
 If you try to install a package when not in a virtual environment, you will get this message:
 
@@ -67,10 +67,11 @@ So we need a virtual environment, in this example called "pdmrs". You can create
 python -m venv pdmrs --system-site-packages
 ```
 
-It then needs to be turned on (and you need to do this each time you open a command prompt):
+You have need to go into the project directory, and then turn on the virtual environment (and you need to do this each time you open a command prompt):
 
 ```
-source pdmrs/bin/activate
+cd pdmrs
+source bin/activate
 ```
 
 You also need to keep all your files inside the pdmrs folder.
