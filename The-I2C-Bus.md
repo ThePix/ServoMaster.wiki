@@ -1,4 +1,4 @@
-I2C is a protocol developed for communication between components inside a computer, and dates back to the 1982. It standards for inter-intergrated circuit, and is usually pronounced eye-squared-cee. It essentially uses just two wires, one for signal data (SDA) and one for signal clock (SCL), though a ground and power are also present in our system. I found that servo boards respond to say they are connected without a ground an power, but will not actually do anything, so for a working system you do need all four wires.
+I2C is a protocol developed for communication between components inside a computer, and dates back to 1982. It standards for inter-intergrated circuit, and is usually pronounced eye-squared-cee. It essentially uses just two wires, one for signal data (SDA) and one for signal clock (SCL), though a ground and power are also present in our system. I found that servo boards respond to say they are connected without a ground an power, but will not actually do anything, so for a working system you do need all four wires.
 
 The servo boards require further ground and power (at 5 V rather than 3.3 V I think)  to power the servos. The ground can be the same as the ground for the signal, but must be connected at both ends.
 
@@ -62,7 +62,9 @@ ups_boards.append(INA219(addr=address))
 
 You may also need to modify the section "HANDLE UPS" (around line 990) to use the right method names.
 
-On the other hand, you might want to not bother with a UPS. The worst that will happen is the SD card is corrupted eventually, but I wouyld guess that would take some time. If you have a couple of back-ups available at all times, it will be less hassle, and not that expensive.
+On the other hand, you might want to not bother with a UPS. The worst that will happen is the SD card is corrupted eventually, but I would guess that would take some time. If you have a couple of back-ups available at all times, it will be less hassle, and not that expensive.
+
+Indeed, I found that the UPS continued to supply power to the I2C bus even after the Pi was shut down, and they eventually drained, and my feeling is that it will be more expensive in batteries than SD cards, so I have now abandoned the UPS.
 
 
 ### ACD ADS1115 (0x48+)
